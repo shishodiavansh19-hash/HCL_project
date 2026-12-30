@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Student Performance &amp; Attendance Dashboard</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --primary: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .badge { background: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 999px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow-x: auto; }
+    .card svg { width: 100%; height: auto; display: block; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: #475569; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+    .CRITICAL { background: #fee2e2; color: #b91c1c; }
+    .HIGH { background: #ffedd5; color: #c2410c; }
+    .MODERATE { background: #fef3c7; color: #b45309; }
+    .LOW { background: #dcfce7; color: #15803d; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Student Performance &amp; Attendance Dashboard</h1>
+        <p class="sub">Zero-dependency static analytics snapshot &middot; v2.0.0 &middot; Synthetic Academic Dataset (n=120)</p>
+      </div>
+      <span class="badge">Oracle SQL + Python Parity Verified</span>
+    </header>
+    <section class="kpis">
+      <div class="kpi"><div class="label">Total Students</div><div class="val">120</div></div>
+      <div class="kpi"><div class="label">Pass Rate (Excl. AB)</div><div class="val">95.69%</div></div>
+      <div class="kpi"><div class="label">Mean Marks</div><div class="val">77.29%</div></div>
+      <div class="kpi"><div class="label">Mean Attendance</div><div class="val">83.06%</div></div>
+      <div class="kpi"><div class="label">Low Att. (&lt;75%)</div><div class="val">19</div></div>
+      <div class="kpi"><div class="label">Absent (AB)</div><div class="val">4</div></div>
+    </section>
+    <section class="grid">
+      <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Department Mean Performance and Pass Rate">
+  <title>Department Mean Performance and Pass Rate</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 12px; fill: #64748B; }
+    .label { font-size: 12px; fill: #334155; font-weight: 500; }
+    .value { font-size: 11px; fill: #0F172A; font-weight: 600; }
+    .axis { font-size: 11px; fill: #64748B; }
+  </style>
+  <rect x="0" y="0" width="720" height="320" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="28" y="34" class="title">Department Mean Performance &amp; Pass Rate</text>
+  <text x="28" y="54" class="subtitle">Student-grain averages excluding fully absent (AB) records</text>
+  <line x1="120.0" y1="72" x2="120.0" y2="280" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="120.0" y="298" text-anchor="middle" class="axis">0%</text>
+  <line x1="240.0" y1="72" x2="240.0" y2="280" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="240.0" y="298" text-anchor="middle" class="axis">25%</text>
+  <line x1="360.0" y1="72" x2="360.0" y2="280" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="360.0" y="298" text-anchor="middle" class="axis">50%</text>
+  <line x1="480.0" y1="72" x2="480.0" y2="280" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="480.0" y="298" text-anchor="middle" class="axis">75%</text>
+  <line x1="600.0" y1="72" x2="600.0" y2="280" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="600.0" y="298" text-anchor="middle" class="axis">100%</text>
+  <text x="108" y="102" text-anchor="end" class="label">CSE (30)</text>
+  <rect x="120" y="82" width="480" height="28" rx="6" fill="#F1F5F9"/>
+  <rect x="120" y="82" width="386.7" height="28" rx="6" fill="#2563EB"/>
+  <text x="610" y="100" class="value">80.6% | Pass 96.5%</text>
+  <text x="108" y="154" text-anchor="end" class="label">ECE (30)</text>
+  <rect x="120" y="134" width="480" height="28" rx="6" fill="#F1F5F9"/>
+  <rect x="120" y="134" width="363.4" height="28" rx="6" fill="#7C3AED"/>
+  <text x="610" y="152" class="value">75.7% | Pass 96.5%</text>
+  <text x="108" y="206" text-anchor="end" class="label">IT (30)</text>
+  <rect x="120" y="186" width="480" height="28" rx="6" fill="#F1F5F9"/>
+  <rect x="120" y="186" width="363.0" height="28" rx="6" fill="#0D9488"/>
+  <text x="610" y="204" class="value">75.6% | Pass 96.5%</text>
+  <text x="108" y="258" text-anchor="end" class="label">MECH (30)</text>
+  <rect x="120" y="238" width="480" height="28" rx="6" fill="#F1F5F9"/>
+  <rect x="120" y="238" width="370.9" height="28" rx="6" fill="#D97706"/>
+  <text x="610" y="256" class="value">77.3% | Pass 93.1%</text>
+</svg>
+</div>
+      <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Student Grade Distribution">
+  <title>Student Grade Distribution</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 12px; fill: #64748B; }
+    .label { font-size: 12px; fill: #334155; font-weight: 500; }
+    .value { font-size: 11px; fill: #0F172A; font-weight: 600; }
+    .axis { font-size: 11px; fill: #64748B; }
+  </style>
+  <rect x="0" y="0" width="720" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="28" y="34" class="title">Student Grade Distribution</text>
+  <text x="28" y="54" class="subtitle">Count of students per grade band (AB tracked separately from F)</text>
+  <line x1="56" y1="288.0" x2="684" y2="288.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="46" y="292.0" text-anchor="end" class="axis">0</text>
+  <line x1="56" y1="234.0" x2="684" y2="234.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="46" y="238.0" text-anchor="end" class="axis">12</text>
+  <line x1="56" y1="180.0" x2="684" y2="180.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="46" y="184.0" text-anchor="end" class="axis">24</text>
+  <line x1="56" y1="126.0" x2="684" y2="126.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="46" y="130.0" text-anchor="end" class="axis">36</text>
+  <line x1="56" y1="72.0" x2="684" y2="72.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="46" y="76.0" text-anchor="end" class="axis">48</text>
+  <rect x="73.0" y="216.0" width="55.6" height="72.0" rx="6" fill="#15803D"/>
+  <text x="100.9" y="210.0" text-anchor="middle" class="value">16</text>
+  <text x="100.9" y="310" text-anchor="middle" class="label">A+</text>
+  <rect x="162.8" y="72.0" width="55.6" height="216.0" rx="6" fill="#2563EB"/>
+  <text x="190.6" y="66.0" text-anchor="middle" class="value">48</text>
+  <text x="190.6" y="310" text-anchor="middle" class="label">A</text>
+  <rect x="252.5" y="171.0" width="55.6" height="117.0" rx="6" fill="#0D9488"/>
+  <text x="280.3" y="165.0" text-anchor="middle" class="value">26</text>
+  <text x="280.3" y="310" text-anchor="middle" class="label">B</text>
+  <rect x="342.2" y="225.0" width="55.6" height="63.0" rx="6" fill="#D97706"/>
+  <text x="370.0" y="219.0" text-anchor="middle" class="value">14</text>
+  <text x="370.0" y="310" text-anchor="middle" class="label">C</text>
+  <rect x="431.9" y="256.5" width="55.6" height="31.5" rx="6" fill="#EA580C"/>
+  <text x="459.7" y="250.5" text-anchor="middle" class="value">7</text>
+  <text x="459.7" y="310" text-anchor="middle" class="label">D</text>
+  <rect x="521.6" y="265.5" width="55.6" height="22.5" rx="6" fill="#DC2626"/>
+  <text x="549.4" y="259.5" text-anchor="middle" class="value">5</text>
+  <text x="549.4" y="310" text-anchor="middle" class="label">F</text>
+  <rect x="611.3" y="270.0" width="55.6" height="18.0" rx="6" fill="#64748B"/>
+  <text x="639.1" y="264.0" text-anchor="middle" class="value">4</text>
+  <text x="639.1" y="310" text-anchor="middle" class="label">AB</text>
+</svg>
+</div>
+      <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 420" width="740" height="420" role="img" aria-label="Attendance vs Overall Marks Scatter Plot">
+  <title>Attendance vs Overall Marks Scatter Plot</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 12px; fill: #64748B; }
+    .label { font-size: 12px; fill: #334155; font-weight: 500; }
+    .value { font-size: 11px; fill: #0F172A; font-weight: 600; }
+    .axis { font-size: 11px; fill: #64748B; }
+  </style>
+  <rect x="0" y="0" width="740" height="420" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="28" y="34" class="title">Attendance Percentage vs Overall Marks</text>
+  <text x="28" y="54" class="subtitle">Dashed vertical rule marks the 75% attendance eligibility threshold</text>
+  <line x1="64" y1="362.0" x2="620" y2="362.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="54" y="366.0" text-anchor="end" class="axis">20%</text>
+  <line x1="64" y1="290.0" x2="620" y2="290.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="54" y="294.0" text-anchor="end" class="axis">40%</text>
+  <line x1="64" y1="218.0" x2="620" y2="218.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="54" y="222.0" text-anchor="end" class="axis">60%</text>
+  <line x1="64" y1="146.0" x2="620" y2="146.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="54" y="150.0" text-anchor="end" class="axis">80%</text>
+  <line x1="64" y1="74.0" x2="620" y2="74.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="54" y="78.0" text-anchor="end" class="axis">100%</text>
+  <line x1="64.0" y1="74" x2="64.0" y2="362" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="64.0" y="382" text-anchor="middle" class="axis">40%</text>
+  <line x1="203.0" y1="74" x2="203.0" y2="362" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="203.0" y="382" text-anchor="middle" class="axis">55%</text>
+  <line x1="342.0" y1="74" x2="342.0" y2="362" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="342.0" y="382" text-anchor="middle" class="axis">70%</text>
+  <line x1="481.0" y1="74" x2="481.0" y2="362" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="481.0" y="382" text-anchor="middle" class="axis">85%</text>
+  <line x1="620.0" y1="74" x2="620.0" y2="362" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="620.0" y="382" text-anchor="middle" class="axis">100%</text>
+  <line x1="388.3" y1="74" x2="388.3" y2="362" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="384.3" y="88" text-anchor="end" font-size="10" fill="#DC2626" font-weight="600">75% Threshold</text>
+  <line x1="110.3" y1="236.1" x2="620.0" y2="119.0" stroke="#0F172A" stroke-width="1.5" opacity="0.65"/>
+  <text x="632" y="214" class="axis">Pearson r = 0.561</text>
+  <text x="632" y="232" class="axis">R² = 0.315</text>
+  <circle cx="589.1" cy="88.4" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1001 (CSE): Att 96.7%, Marks 96.0%</title></circle>
+  <circle cx="481.0" cy="133.8" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1002 (CSE): Att 85.0%, Marks 83.4%</title></circle>
+  <circle cx="573.7" cy="141.0" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1003 (CSE): Att 95.0%, Marks 81.4%</title></circle>
+  <circle cx="388.3" cy="144.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1004 (CSE): Att 75.0%, Marks 80.4%</title></circle>
+  <circle cx="496.5" cy="138.8" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1005 (CSE): Att 86.7%, Marks 82.0%</title></circle>
+  <circle cx="496.5" cy="121.5" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1006 (CSE): Att 86.7%, Marks 86.8%</title></circle>
+  <circle cx="434.7" cy="131.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1007 (CSE): Att 80.0%, Marks 84.0%</title></circle>
+  <circle cx="465.5" cy="121.5" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1008 (CSE): Att 83.3%, Marks 86.8%</title></circle>
+  <circle cx="542.8" cy="162.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1009 (CSE): Att 91.7%, Marks 75.4%</title></circle>
+  <circle cx="419.2" cy="203.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1010 (CSE): Att 78.3%, Marks 64.0%</title></circle>
+  <circle cx="295.7" cy="215.8" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1011 (CSE): Att 65.0%, Marks 60.6%</title></circle>
+  <circle cx="434.7" cy="164.0" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1012 (CSE): Att 80.0%, Marks 75.0%</title></circle>
+  <circle cx="419.2" cy="105.7" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1013 (CSE): Att 78.3%, Marks 91.2%</title></circle>
+  <circle cx="527.3" cy="155.0" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1014 (CSE): Att 90.0%, Marks 77.5%</title></circle>
+  <circle cx="573.7" cy="104.2" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1015 (CSE): Att 95.0%, Marks 91.6%</title></circle>
+  <circle cx="542.8" cy="106.4" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1016 (CSE): Att 91.7%, Marks 91.0%</title></circle>
+  <circle cx="450.1" cy="176.2" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1017 (CSE): Att 81.7%, Marks 71.6%</title></circle>
+  <circle cx="604.5" cy="97.4" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1018 (CSE): Att 98.3%, Marks 93.5%</title></circle>
+  <circle cx="620.0" cy="138.8" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1019 (CSE): Att 100.0%, Marks 82.0%</title></circle>
+  <circle cx="527.3" cy="151.0" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1020 (CSE): Att 90.0%, Marks 78.6%</title></circle>
+  <circle cx="233.9" cy="308.7" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1021 (CSE): Att 58.3%, Marks 34.8%</title></circle>
+  <circle cx="465.5" cy="121.5" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1022 (CSE): Att 83.3%, Marks 86.8%</title></circle>
+  <circle cx="527.3" cy="97.8" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1023 (CSE): Att 90.0%, Marks 93.4%</title></circle>
+  <circle cx="450.1" cy="117.2" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1025 (CSE): Att 81.7%, Marks 88.0%</title></circle>
+  <circle cx="125.8" cy="172.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1026 (CSE): Att 46.7%, Marks 72.6%</title></circle>
+  <circle cx="419.2" cy="172.6" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1027 (CSE): Att 78.3%, Marks 72.6%</title></circle>
+  <circle cx="481.0" cy="170.5" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1029 (CSE): Att 85.0%, Marks 73.2%</title></circle>
+  <circle cx="496.5" cy="112.2" r="5" fill="#2563EB" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1030 (CSE): Att 86.7%, Marks 89.4%</title></circle>
+  <circle cx="573.7" cy="95.6" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1031 (ECE): Att 95.0%, Marks 94.0%</title></circle>
+  <circle cx="573.7" cy="138.8" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1032 (ECE): Att 95.0%, Marks 82.0%</title></circle>
+  <circle cx="403.8" cy="108.2" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1033 (ECE): Att 76.7%, Marks 90.5%</title></circle>
+  <circle cx="403.8" cy="123.7" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1034 (ECE): Att 76.7%, Marks 86.2%</title></circle>
+  <circle cx="450.1" cy="201.4" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1035 (ECE): Att 81.7%, Marks 64.6%</title></circle>
+  <circle cx="249.3" cy="242.5" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1036 (ECE): Att 60.0%, Marks 53.2%</title></circle>
+  <circle cx="542.8" cy="111.4" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1037 (ECE): Att 91.7%, Marks 89.6%</title></circle>
+  <circle cx="496.5" cy="113.6" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1038 (ECE): Att 86.7%, Marks 89.0%</title></circle>
+  <circle cx="496.5" cy="231.7" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1039 (ECE): Att 86.7%, Marks 56.2%</title></circle>
+  <circle cx="620.0" cy="102.8" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1040 (ECE): Att 100.0%, Marks 92.0%</title></circle>
+  <circle cx="156.7" cy="220.9" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1041 (ECE): Att 50.0%, Marks 59.2%</title></circle>
+  <circle cx="527.3" cy="115.0" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1042 (ECE): Att 90.0%, Marks 88.6%</title></circle>
+  <circle cx="511.9" cy="162.6" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1043 (ECE): Att 88.3%, Marks 75.4%</title></circle>
+  <circle cx="496.5" cy="145.1" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1044 (ECE): Att 86.7%, Marks 80.2%</title></circle>
+  <circle cx="573.7" cy="133.0" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1045 (ECE): Att 95.0%, Marks 83.6%</title></circle>
+  <circle cx="187.5" cy="165.4" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1046 (ECE): Att 53.3%, Marks 74.6%</title></circle>
+  <circle cx="620.0" cy="106.4" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1047 (ECE): Att 100.0%, Marks 91.0%</title></circle>
+  <circle cx="465.5" cy="203.6" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1048 (ECE): Att 83.3%, Marks 64.0%</title></circle>
+  <circle cx="511.9" cy="114.3" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1049 (ECE): Att 88.3%, Marks 88.8%</title></circle>
+  <circle cx="511.9" cy="114.3" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1050 (ECE): Att 88.3%, Marks 88.8%</title></circle>
+  <circle cx="342.0" cy="322.4" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1051 (ECE): Att 70.0%, Marks 31.0%</title></circle>
+  <circle cx="496.5" cy="152.5" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1052 (ECE): Att 86.7%, Marks 78.2%</title></circle>
+  <circle cx="450.1" cy="164.0" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1053 (ECE): Att 81.7%, Marks 75.0%</title></circle>
+  <circle cx="465.5" cy="218.0" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1055 (ECE): Att 83.3%, Marks 60.0%</title></circle>
+  <circle cx="342.0" cy="205.8" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1056 (ECE): Att 70.0%, Marks 63.4%</title></circle>
+  <circle cx="388.3" cy="138.8" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1057 (ECE): Att 75.0%, Marks 82.0%</title></circle>
+  <circle cx="604.5" cy="94.2" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1058 (ECE): Att 98.3%, Marks 94.4%</title></circle>
+  <circle cx="419.2" cy="210.8" r="5" fill="#7C3AED" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1060 (ECE): Att 78.3%, Marks 62.0%</title></circle>
+  <circle cx="558.2" cy="95.6" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1061 (IT): Att 93.3%, Marks 94.0%</title></circle>
+  <circle cx="511.9" cy="123.7" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1062 (IT): Att 88.3%, Marks 86.2%</title></circle>
+  <circle cx="465.5" cy="138.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1063 (IT): Att 83.3%, Marks 82.0%</title></circle>
+  <circle cx="403.8" cy="200.7" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1064 (IT): Att 76.7%, Marks 64.8%</title></circle>
+  <circle cx="511.9" cy="138.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1065 (IT): Att 88.3%, Marks 82.0%</title></circle>
+  <circle cx="295.7" cy="228.1" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1066 (IT): Att 65.0%, Marks 57.2%</title></circle>
+  <circle cx="403.8" cy="132.3" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1067 (IT): Att 76.7%, Marks 83.8%</title></circle>
+  <circle cx="450.1" cy="160.4" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1068 (IT): Att 81.7%, Marks 76.0%</title></circle>
+  <circle cx="434.7" cy="139.7" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1069 (IT): Att 80.0%, Marks 81.8%</title></circle>
+  <circle cx="542.8" cy="181.3" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1070 (IT): Att 91.7%, Marks 70.2%</title></circle>
+  <circle cx="311.1" cy="156.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1071 (IT): Att 66.7%, Marks 77.0%</title></circle>
+  <circle cx="295.7" cy="119.4" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1072 (IT): Att 65.0%, Marks 87.4%</title></circle>
+  <circle cx="620.0" cy="166.2" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1073 (IT): Att 100.0%, Marks 74.4%</title></circle>
+  <circle cx="573.7" cy="141.5" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1074 (IT): Att 95.0%, Marks 81.2%</title></circle>
+  <circle cx="465.5" cy="152.5" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1075 (IT): Att 83.3%, Marks 78.2%</title></circle>
+  <circle cx="141.2" cy="300.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1076 (IT): Att 48.3%, Marks 37.0%</title></circle>
+  <circle cx="527.3" cy="146.7" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1077 (IT): Att 90.0%, Marks 79.8%</title></circle>
+  <circle cx="604.5" cy="111.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1078 (IT): Att 98.3%, Marks 89.5%</title></circle>
+  <circle cx="620.0" cy="111.4" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1079 (IT): Att 100.0%, Marks 89.6%</title></circle>
+  <circle cx="434.7" cy="131.6" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1080 (IT): Att 80.0%, Marks 84.0%</title></circle>
+  <circle cx="187.5" cy="259.0" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1081 (IT): Att 53.3%, Marks 48.6%</title></circle>
+  <circle cx="388.3" cy="215.1" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1082 (IT): Att 75.0%, Marks 60.8%</title></circle>
+  <circle cx="419.2" cy="156.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1083 (IT): Att 78.3%, Marks 77.0%</title></circle>
+  <circle cx="511.9" cy="145.3" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1085 (IT): Att 88.3%, Marks 80.2%</title></circle>
+  <circle cx="218.5" cy="197.8" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1086 (IT): Att 56.7%, Marks 65.6%</title></circle>
+  <circle cx="450.1" cy="222.3" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1087 (IT): Att 81.7%, Marks 58.8%</title></circle>
+  <circle cx="496.5" cy="145.3" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1089 (IT): Att 86.7%, Marks 80.2%</title></circle>
+  <circle cx="573.7" cy="157.5" r="5" fill="#0D9488" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1090 (IT): Att 95.0%, Marks 76.8%</title></circle>
+  <circle cx="558.2" cy="106.4" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1091 (MECH): Att 93.3%, Marks 91.0%</title></circle>
+  <circle cx="465.5" cy="144.6" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1092 (MECH): Att 83.3%, Marks 80.4%</title></circle>
+  <circle cx="434.7" cy="124.4" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1093 (MECH): Att 80.0%, Marks 86.0%</title></circle>
+  <circle cx="620.0" cy="186.3" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1094 (MECH): Att 100.0%, Marks 68.8%</title></circle>
+  <circle cx="542.8" cy="118.6" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1095 (MECH): Att 91.7%, Marks 87.6%</title></circle>
+  <circle cx="187.5" cy="166.9" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1096 (MECH): Att 53.3%, Marks 74.2%</title></circle>
+  <circle cx="527.3" cy="138.1" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1097 (MECH): Att 90.0%, Marks 82.2%</title></circle>
+  <circle cx="511.9" cy="125.1" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1098 (MECH): Att 88.3%, Marks 85.8%</title></circle>
+  <circle cx="604.5" cy="119.4" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1099 (MECH): Att 98.3%, Marks 87.4%</title></circle>
+  <circle cx="450.1" cy="159.0" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1100 (MECH): Att 81.7%, Marks 76.4%</title></circle>
+  <circle cx="372.9" cy="326.0" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1101 (MECH): Att 73.3%, Marks 30.0%</title></circle>
+  <circle cx="604.5" cy="144.6" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1102 (MECH): Att 98.3%, Marks 80.4%</title></circle>
+  <circle cx="419.2" cy="134.5" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1103 (MECH): Att 78.3%, Marks 83.2%</title></circle>
+  <circle cx="419.2" cy="125.3" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1104 (MECH): Att 78.3%, Marks 85.8%</title></circle>
+  <circle cx="511.9" cy="106.4" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1105 (MECH): Att 88.3%, Marks 91.0%</title></circle>
+  <circle cx="125.8" cy="215.1" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1106 (MECH): Att 46.7%, Marks 60.8%</title></circle>
+  <circle cx="481.0" cy="209.9" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1108 (MECH): Att 85.0%, Marks 62.2%</title></circle>
+  <circle cx="620.0" cy="118.6" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1109 (MECH): Att 100.0%, Marks 87.6%</title></circle>
+  <circle cx="620.0" cy="130.9" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1110 (MECH): Att 100.0%, Marks 84.2%</title></circle>
+  <circle cx="156.7" cy="127.3" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1111 (MECH): Att 50.0%, Marks 85.2%</title></circle>
+  <circle cx="604.5" cy="96.5" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1112 (MECH): Att 98.3%, Marks 93.8%</title></circle>
+  <circle cx="403.8" cy="123.0" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1113 (MECH): Att 76.7%, Marks 86.4%</title></circle>
+  <circle cx="589.1" cy="155.4" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1115 (MECH): Att 96.7%, Marks 77.4%</title></circle>
+  <circle cx="357.5" cy="296.5" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1116 (MECH): Att 71.7%, Marks 38.2%</title></circle>
+  <circle cx="434.7" cy="145.3" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1117 (MECH): Att 80.0%, Marks 80.2%</title></circle>
+  <circle cx="604.5" cy="161.8" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1118 (MECH): Att 98.3%, Marks 75.6%</title></circle>
+  <circle cx="511.9" cy="156.8" r="5" fill="#D97706" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="1"><title>STU1120 (MECH): Att 88.3%, Marks 77.0%</title></circle>
+  <circle cx="638" cy="90" r="5" fill="#2563EB"/>
+  <text x="650" y="94" class="label">CSE</text>
+  <circle cx="638" cy="114" r="5" fill="#7C3AED"/>
+  <text x="650" y="118" class="label">ECE</text>
+  <circle cx="638" cy="138" r="5" fill="#0D9488"/>
+  <text x="650" y="142" class="label">IT</text>
+  <circle cx="638" cy="162" r="5" fill="#D97706"/>
+  <text x="650" y="166" class="label">MECH</text>
+  <text x="342.0" y="404" text-anchor="middle" class="label">Attendance Percentage (%)</text>
+</svg>
+</div>
+      <div class="card"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Average Marks by Attendance Bracket">
+  <title>Average Marks by Attendance Bracket</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 12px; fill: #64748B; }
+    .label { font-size: 12px; fill: #334155; font-weight: 500; }
+    .value { font-size: 11px; fill: #0F172A; font-weight: 600; }
+    .axis { font-size: 11px; fill: #64748B; }
+  </style>
+  <rect x="0" y="0" width="720" height="340" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="28" y="34" class="title">Average Marks by Attendance Bracket</text>
+  <text x="28" y="54" class="subtitle">Shows strong link between classroom attendance and academic outcomes</text>
+  <line x1="60" y1="278.0" x2="684" y2="278.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="50" y="282.0" text-anchor="end" class="axis">0%</text>
+  <line x1="60" y1="226.5" x2="684" y2="226.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="50" y="230.5" text-anchor="end" class="axis">25%</text>
+  <line x1="60" y1="175.0" x2="684" y2="175.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="50" y="179.0" text-anchor="end" class="axis">50%</text>
+  <line x1="60" y1="123.5" x2="684" y2="123.5" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="50" y="127.5" text-anchor="end" class="axis">75%</text>
+  <line x1="60" y1="72.0" x2="684" y2="72.0" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="50" y="76.0" text-anchor="end" class="axis">100%</text>
+  <rect x="96.0" y="151.8" width="84.0" height="126.2" rx="6" fill="#DC2626"/>
+  <text x="138.0" y="145.8" text-anchor="middle" class="value">61.3% (n=10)</text>
+  <text x="138.0" y="300" text-anchor="middle" class="label">&lt;60% (Critical)</text>
+  <text x="138.0" y="318" text-anchor="middle" class="axis">Pass 80%</text>
+  <rect x="252.0" y="164.0" width="84.0" height="114.0" rx="6" fill="#D97706"/>
+  <text x="294.0" y="158.0" text-anchor="middle" class="value">55.3% (n=9)</text>
+  <text x="294.0" y="300" text-anchor="middle" class="label">60-74.99% (Low)</text>
+  <text x="294.0" y="318" text-anchor="middle" class="axis">Pass 67%</text>
+  <rect x="408.0" y="118.5" width="84.0" height="159.5" rx="6" fill="#0D9488"/>
+  <text x="450.0" y="112.5" text-anchor="middle" class="value">77.4% (n=36)</text>
+  <text x="450.0" y="300" text-anchor="middle" class="label">75-84.99% (Moderate)</text>
+  <text x="450.0" y="318" text-anchor="middle" class="axis">Pass 100%</text>
+  <rect x="564.0" y="105.9" width="84.0" height="172.1" rx="6" fill="#2563EB"/>
+  <text x="606.0" y="99.9" text-anchor="middle" class="value">83.6% (n=60)</text>
+  <text x="606.0" y="300" text-anchor="middle" class="label">85-100% (High)</text>
+  <text x="606.0" y="318" text-anchor="middle" class="axis">Pass 100%</text>
+</svg>
+</div>
+    </section>
+    <section class="card" style="margin-bottom: 22px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-label="Most Challenging Subjects">
+  <title>Most Challenging Subjects</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .title { font-size: 16px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-size: 12px; fill: #64748B; }
+    .label { font-size: 12px; fill: #334155; font-weight: 500; }
+    .value { font-size: 11px; fill: #0F172A; font-weight: 600; }
+    .axis { font-size: 11px; fill: #64748B; }
+  </style>
+  <rect x="0" y="0" width="760" height="450" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="28" y="34" class="title">10 Most Challenging Subjects by Mean Score</text>
+  <text x="28" y="54" class="subtitle">Valid present exam records only; ordered ascending by average marks</text>
+  <line x1="250.0" y1="72" x2="250.0" y2="412" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="250.0" y="430" text-anchor="middle" class="axis">0%</text>
+  <line x1="355.0" y1="72" x2="355.0" y2="412" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="355.0" y="430" text-anchor="middle" class="axis">25%</text>
+  <line x1="460.0" y1="72" x2="460.0" y2="412" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="460.0" y="430" text-anchor="middle" class="axis">50%</text>
+  <line x1="565.0" y1="72" x2="565.0" y2="412" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="565.0" y="430" text-anchor="middle" class="axis">75%</text>
+  <line x1="670.0" y1="72" x2="670.0" y2="412" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+  <text x="670.0" y="430" text-anchor="middle" class="axis">100%</text>
+  <text x="240" y="93" text-anchor="end" class="label">Analog Circuits</text>
+  <rect x="250" y="78" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="78" width="285.6" height="20" rx="4" fill="#D97706"/>
+  <text x="678" y="92" class="value">68.0% (ECE)</text>
+  <text x="240" y="127" text-anchor="end" class="label">Control Systems</text>
+  <rect x="250" y="112" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="112" width="290.4" height="20" rx="4" fill="#D97706"/>
+  <text x="678" y="126" class="value">69.1% (ECE)</text>
+  <text x="240" y="161" text-anchor="end" class="label">Database Systems</text>
+  <rect x="250" y="146" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="146" width="290.4" height="20" rx="4" fill="#D97706"/>
+  <text x="678" y="160" class="value">69.2% (IT)</text>
+  <text x="240" y="195" text-anchor="end" class="label">Software Project Management</text>
+  <rect x="250" y="180" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="180" width="291.6" height="20" rx="4" fill="#D97706"/>
+  <text x="678" y="194" class="value">69.4% (IT)</text>
+  <text x="240" y="229" text-anchor="end" class="label">Communication Theory</text>
+  <rect x="250" y="214" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="214" width="303.3" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="228" class="value">72.2% (ECE)</text>
+  <text x="240" y="263" text-anchor="end" class="label">Python Programming</text>
+  <rect x="250" y="248" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="248" width="306.6" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="262" class="value">73.0% (IT)</text>
+  <text x="240" y="297" text-anchor="end" class="label">Kinematics of Machinery</text>
+  <rect x="250" y="282" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="282" width="309.0" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="296" class="value">73.6% (MECH)</text>
+  <text x="240" y="331" text-anchor="end" class="label">Probability &amp; Statistics</text>
+  <rect x="250" y="316" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="316" width="309.4" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="330" class="value">73.7% (IT)</text>
+  <text x="240" y="365" text-anchor="end" class="label">Heat Transfer</text>
+  <rect x="250" y="350" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="350" width="309.6" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="364" class="value">73.7% (MECH)</text>
+  <text x="240" y="399" text-anchor="end" class="label">Operating Systems</text>
+  <rect x="250" y="384" width="420" height="20" rx="4" fill="#F1F5F9"/>
+  <rect x="250" y="384" width="309.6" height="20" rx="4" fill="#0D9488"/>
+  <text x="678" y="398" class="value">73.7% (IT)</text>
+</svg>
+</section>
+    <section class="card" style="padding: 18px;">
+      <h2 style="margin: 0 0 12px; font-size: 18px;">Student Risk &amp; Recovery Explorer</h2>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search ID or name..."/>
+        <select id="dept"><option value="">All Departments</option><option>CSE</option><option>ECE</option><option>IT</option><option>MECH</option></select>
+        <select id="lvl"><option value="">All Risk Levels</option><option>CRITICAL</option><option>HIGH</option><option>MODERATE</option><option>LOW</option></select>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Dept</th><th>Sem</th><th>Marks %</th><th>Grade</th><th>Att. %</th><th>Risk</th><th>Level</th><th>Classes to 75%</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+  <script>
+    const DATA = [{"id": "STU1021", "name": "Ishaan Bansal", "dept": "CSE", "sem": 4, "pct": 34.8, "grade": "F", "att": 58.33, "risk": 85.0, "level": "CRITICAL", "need": 40}, {"id": "STU1076", "name": "Pari Yadav", "dept": "IT", "sem": 4, "pct": 37.0, "grade": "F", "att": 48.33, "risk": 85.0, "level": "CRITICAL", "need": 64}, {"id": "STU1041", "name": "Bhavna Pandey", "dept": "ECE", "sem": 3, "pct": 59.2, "grade": "D", "att": 50.0, "risk": 69.0, "level": "CRITICAL", "need": 60}, {"id": "STU1081", "name": "Myra Bhat", "dept": "IT", "sem": 4, "pct": 48.6, "grade": "D", "att": 53.33, "risk": 69.0, "level": "CRITICAL", "need": 52}, {"id": "STU1036", "name": "Abhishek Kumar", "dept": "ECE", "sem": 3, "pct": 53.2, "grade": "D", "att": 60.0, "risk": 64.5, "level": "HIGH", "need": 36}, {"id": "STU1051", "name": "Mayank Kumar", "dept": "ECE", "sem": 4, "pct": 31.0, "grade": "F", "att": 70.0, "risk": 62.5, "level": "HIGH", "need": 12}, {"id": "STU1116", "name": "Aditi Mishra", "dept": "MECH", "sem": 4, "pct": 38.2, "grade": "F", "att": 71.67, "risk": 59.5, "level": "HIGH", "need": 8}, {"id": "STU1101", "name": "Gaurav Bose", "dept": "MECH", "sem": 3, "pct": 30.0, "grade": "F", "att": 73.33, "risk": 56.5, "level": "HIGH", "need": 4}, {"id": "STU1106", "name": "Arjun Gupta", "dept": "MECH", "sem": 4, "pct": 60.8, "grade": "C", "att": 46.67, "risk": 55.6, "level": "HIGH", "need": 68}, {"id": "STU1066", "name": "Abhishek Nair", "dept": "IT", "sem": 3, "pct": 57.2, "grade": "D", "att": 65.0, "risk": 55.5, "level": "HIGH", "need": 24}, {"id": "STU1119", "name": "Sai Yadav", "dept": "MECH", "sem": 4, "pct": null, "grade": "AB", "att": 76.67, "risk": 53.8, "level": "HIGH", "need": 0}, {"id": "STU1086", "name": "Nikhil Pandey", "dept": "IT", "sem": 4, "pct": 65.6, "grade": "C", "att": 56.67, "risk": 53.5, "level": "HIGH", "need": 44}, {"id": "STU1026", "name": "Gaurav Kumar", "dept": "CSE", "sem": 4, "pct": 72.6, "grade": "B", "att": 46.67, "risk": 50.5, "level": "HIGH", "need": 68}, {"id": "STU1096", "name": "Kritika Gupta", "dept": "MECH", "sem": 3, "pct": 74.2, "grade": "B", "att": 53.33, "risk": 49.8, "level": "HIGH", "need": 52}, {"id": "STU1046", "name": "Pari Bhat", "dept": "ECE", "sem": 4, "pct": 74.6, "grade": "B", "att": 53.33, "risk": 49.6, "level": "HIGH", "need": 52}, {"id": "STU1059", "name": "Karthik Patel", "dept": "ECE", "sem": 4, "pct": null, "grade": "AB", "att": 88.33, "risk": 49.6, "level": "HIGH", "need": 0}, {"id": "STU1028", "name": "Riya Verma", "dept": "CSE", "sem": 4, "pct": null, "grade": "AB", "att": 100.0, "risk": 49.0, "level": "HIGH", "need": 0}, {"id": "STU1088", "name": "Muskan Rao", "dept": "IT", "sem": 4, "pct": null, "grade": "AB", "att": 96.67, "risk": 49.0, "level": "HIGH", "need": 0}, {"id": "STU1054", "name": "Navya Deshmukh", "dept": "ECE", "sem": 4, "pct": 58.0, "grade": "D", "att": null, "risk": 48.8, "level": "HIGH", "need": 0}, {"id": "STU1111", "name": "Akash Kapoor", "dept": "MECH", "sem": 4, "pct": 85.2, "grade": "A", "att": 50.0, "risk": 45.0, "level": "HIGH", "need": 60}, {"id": "STU1011", "name": "Sneha Agarwal", "dept": "CSE", "sem": 3, "pct": 60.6, "grade": "C", "att": 65.0, "risk": 42.2, "level": "MODERATE", "need": 24}, {"id": "STU1114", "name": "Vivaan Bansal", "dept": "MECH", "sem": 4, "pct": 65.6, "grade": "C", "att": null, "risk": 33.3, "level": "MODERATE", "need": 0}, {"id": "STU1056", "name": "Kavya Pandey", "dept": "ECE", "sem": 4, "pct": 63.4, "grade": "C", "att": 70.0, "risk": 32.0, "level": "MODERATE", "need": 12}, {"id": "STU1071", "name": "Garima Jain", "dept": "IT", "sem": 3, "pct": 77.0, "grade": "B", "att": 66.67, "risk": 32.0, "level": "MODERATE", "need": 20}, {"id": "STU1072", "name": "Aditya Joshi", "dept": "IT", "sem": 3, "pct": 87.4, "grade": "A", "att": 65.0, "risk": 31.5, "level": "MODERATE", "need": 24}, {"id": "STU1107", "name": "Pari Sinha", "dept": "MECH", "sem": 4, "pct": 76.8, "grade": "B", "att": null, "risk": 28.4, "level": "MODERATE", "need": 0}, {"id": "STU1087", "name": "Varun Singh", "dept": "IT", "sem": 4, "pct": 58.8, "grade": "D", "att": 81.67, "risk": 27.0, "level": "MODERATE", "need": 0}, {"id": "STU1039", "name": "Kunal Mehta", "dept": "ECE", "sem": 3, "pct": 56.2, "grade": "D", "att": 86.67, "risk": 25.2, "level": "MODERATE", "need": 0}, {"id": "STU1024", "name": "Pari Chopra", "dept": "CSE", "sem": 4, "pct": 92.6, "grade": "A+", "att": null, "risk": 24.8, "level": "LOW", "need": 0}, {"id": "STU1084", "name": "Reyansh Gupta", "dept": "IT", "sem": 4, "pct": 89.0, "grade": "A", "att": null, "risk": 24.8, "level": "LOW", "need": 0}, {"id": "STU1082", "name": "Kunal Kumar", "dept": "IT", "sem": 4, "pct": 60.8, "grade": "C", "att": 75.0, "risk": 16.0, "level": "LOW", "need": 0}, {"id": "STU1060", "name": "Pari Kulkarni", "dept": "ECE", "sem": 4, "pct": 62.0, "grade": "C", "att": 78.33, "risk": 14.3, "level": "LOW", "need": 0}, {"id": "STU1064", "name": "Ishita Yadav", "dept": "IT", "sem": 3, "pct": 64.8, "grade": "C", "att": 76.67, "risk": 13.7, "level": "LOW", "need": 0}, {"id": "STU1010", "name": "Priya Pandey", "dept": "CSE", "sem": 3, "pct": 64.0, "grade": "C", "att": 78.33, "risk": 13.4, "level": "LOW", "need": 0}, {"id": "STU1055", "name": "Yash Saxena", "dept": "ECE", "sem": 4, "pct": 60.0, "grade": "C", "att": 83.33, "risk": 13.4, "level": "LOW", "need": 0}, {"id": "STU1035", "name": "Arjun Tiwari", "dept": "ECE", "sem": 3, "pct": 64.6, "grade": "C", "att": 81.67, "risk": 12.0, "level": "LOW", "need": 0}, {"id": "STU1108", "name": "Ayaan Pandey", "dept": "MECH", "sem": 4, "pct": 62.25, "grade": "C", "att": 85.0, "risk": 11.8, "level": "LOW", "need": 0}, {"id": "STU1048", "name": "Simran Reddy", "dept": "ECE", "sem": 4, "pct": 64.0, "grade": "C", "att": 83.33, "risk": 11.6, "level": "LOW", "need": 0}, {"id": "STU1027", "name": "Diya Tiwari", "dept": "CSE", "sem": 4, "pct": 72.6, "grade": "B", "att": 78.33, "risk": 9.7, "level": "LOW", "need": 0}, {"id": "STU1017", "name": "Sai Malhotra", "dept": "CSE", "sem": 4, "pct": 71.6, "grade": "B", "att": 81.67, "risk": 8.9, "level": "LOW", "need": 0}, {"id": "STU1012", "name": "Shaurya Sinha", "dept": "CSE", "sem": 3, "pct": 75.0, "grade": "B", "att": 80.0, "risk": 8.0, "level": "LOW", "need": 0}, {"id": "STU1083", "name": "Ananya Sharma", "dept": "IT", "sem": 4, "pct": 77.0, "grade": "B", "att": 78.33, "risk": 7.7, "level": "LOW", "need": 0}, {"id": "STU1004", "name": "Sai Kulkarni", "dept": "CSE", "sem": 3, "pct": 80.4, "grade": "A", "att": 75.0, "risk": 7.4, "level": "LOW", "need": 0}, {"id": "STU1053", "name": "Abhishek Saxena", "dept": "ECE", "sem": 4, "pct": 75.0, "grade": "B", "att": 81.67, "risk": 7.4, "level": "LOW", "need": 0}, {"id": "STU1104", "name": "Abhishek Pandey", "dept": "MECH", "sem": 3, "pct": 85.75, "grade": "A", "att": 78.33, "risk": 7.2, "level": "LOW", "need": 0}, {"id": "STU1094", "name": "Nikhil Chauhan", "dept": "MECH", "sem": 3, "pct": 68.8, "grade": "C", "att": 100.0, "risk": 7.1, "level": "LOW", "need": 0}, {"id": "STU1029", "name": "Neha Singh", "dept": "CSE", "sem": 4, "pct": 73.2, "grade": "B", "att": 85.0, "risk": 7.0, "level": "LOW", "need": 0}, {"id": "STU1068", "name": "Ananya Pandey", "dept": "IT", "sem": 3, "pct": 76.0, "grade": "B", "att": 81.67, "risk": 7.0, "level": "LOW", "need": 0}, {"id": "STU1100", "name": "Anika Joshi", "dept": "MECH", "sem": 3, "pct": 76.4, "grade": "B", "att": 81.67, "risk": 6.8, "level": "LOW", "need": 0}, {"id": "STU1057", "name": "Sneha Kapoor", "dept": "ECE", "sem": 4, "pct": 82.0, "grade": "A", "att": 75.0, "risk": 6.7, "level": "LOW", "need": 0}, {"id": "STU1070", "name": "Yash Mishra", "dept": "IT", "sem": 3, "pct": 70.2, "grade": "B", "att": 91.67, "risk": 6.5, "level": "LOW", "need": 0}, {"id": "STU1014", "name": "Kiara Bhat", "dept": "CSE", "sem": 3, "pct": 77.5, "grade": "B", "att": 90.0, "risk": 6.3, "level": "LOW", "need": 0}, {"id": "STU1044", "name": "Sai Nair", "dept": "ECE", "sem": 3, "pct": 80.25, "grade": "A", "att": 86.67, "risk": 6.3, "level": "LOW", "need": 0}, {"id": "STU1117", "name": "Dev Chauhan", "dept": "MECH", "sem": 4, "pct": 80.2, "grade": "A", "att": 80.0, "risk": 5.7, "level": "LOW", "need": 0}, {"id": "STU1075", "name": "Sakshi Reddy", "dept": "IT", "sem": 3, "pct": 78.2, "grade": "B", "att": 83.33, "risk": 5.4, "level": "LOW", "need": 0}, {"id": "STU1067", "name": "Shruti Sharma", "dept": "IT", "sem": 3, "pct": 83.8, "grade": "A", "att": 76.67, "risk": 5.3, "level": "LOW", "need": 0}, {"id": "STU1069", "name": "Payal Mehta", "dept": "IT", "sem": 3, "pct": 81.75, "grade": "A", "att": 80.0, "risk": 5.0, "level": "LOW", "need": 0}, {"id": "STU1103", "name": "Siddharth Deshmukh", "dept": "MECH", "sem": 3, "pct": 83.2, "grade": "A", "att": 78.33, "risk": 5.0, "level": "LOW", "need": 0}, {"id": "STU1033", "name": "Kiara Nair", "dept": "ECE", "sem": 3, "pct": 90.5, "grade": "A+", "att": 76.67, "risk": 4.8, "level": "LOW", "need": 0}, {"id": "STU1034", "name": "Muskan Agarwal", "dept": "ECE", "sem": 3, "pct": 86.2, "grade": "A", "att": 76.67, "risk": 4.8, "level": "LOW", "need": 0}, {"id": "STU1043", "name": "Meera Deshmukh", "dept": "ECE", "sem": 3, "pct": 75.4, "grade": "B", "att": 88.33, "risk": 4.8, "level": "LOW", "need": 0}, {"id": "STU1113", "name": "Anika Jain", "dept": "MECH", "sem": 4, "pct": 86.4, "grade": "A", "att": 76.67, "risk": 4.8, "level": "LOW", "need": 0}, {"id": "STU1073", "name": "Mayank Verma", "dept": "IT", "sem": 3, "pct": 74.4, "grade": "B", "att": 100.0, "risk": 4.7, "level": "LOW", "need": 0}, {"id": "STU1074", "name": "Swati Reddy", "dept": "IT", "sem": 3, "pct": 81.25, "grade": "A", "att": 95.0, "risk": 4.7, "level": "LOW", "need": 0}, {"id": "STU1092", "name": "Ishaan Agarwal", "dept": "MECH", "sem": 3, "pct": 80.4, "grade": "A", "att": 83.33, "risk": 4.4, "level": "LOW", "need": 0}, {"id": "STU1009", "name": "Sneha Patel", "dept": "CSE", "sem": 3, "pct": 75.4, "grade": "B", "att": 91.67, "risk": 4.2, "level": "LOW", "need": 0}, {"id": "STU1013", "name": "Deepak Yadav", "dept": "CSE", "sem": 3, "pct": 91.2, "grade": "A+", "att": 78.33, "risk": 4.2, "level": "LOW", "need": 0}, {"id": "STU1052", "name": "Akash Sharma", "dept": "ECE", "sem": 4, "pct": 78.2, "grade": "B", "att": 86.67, "risk": 4.2, "level": "LOW", "need": 0}, {"id": "STU1118", "name": "Krishna Kapoor", "dept": "MECH", "sem": 4, "pct": 75.6, "grade": "B", "att": 98.33, "risk": 4.1, "level": "LOW", "need": 0}, {"id": "STU1120", "name": "Meera Gupta", "dept": "MECH", "sem": 4, "pct": 77.0, "grade": "B", "att": 88.33, "risk": 4.1, "level": "LOW", "need": 0}, {"id": "STU1007", "name": "Tushar Bansal", "dept": "CSE", "sem": 3, "pct": 84.0, "grade": "A", "att": 80.0, "risk": 4.0, "level": "LOW", "need": 0}, {"id": "STU1080", "name": "Kiara Mishra", "dept": "IT", "sem": 4, "pct": 84.0, "grade": "A", "att": 80.0, "risk": 4.0, "level": "LOW", "need": 0}, {"id": "STU1063", "name": "Arjun Bansal", "dept": "IT", "sem": 3, "pct": 82.0, "grade": "A", "att": 83.33, "risk": 3.7, "level": "LOW", "need": 0}, {"id": "STU1090", "name": "Riya Kulkarni", "dept": "IT", "sem": 4, "pct": 76.8, "grade": "B", "att": 95.0, "risk": 3.6, "level": "LOW", "need": 0}, {"id": "STU1093", "name": "Karthik Nair", "dept": "MECH", "sem": 3, "pct": 86.0, "grade": "A", "att": 80.0, "risk": 3.6, "level": "LOW", "need": 0}, {"id": "STU1089", "name": "Bhavna Singh", "dept": "IT", "sem": 4, "pct": 80.2, "grade": "A", "att": 86.67, "risk": 3.3, "level": "LOW", "need": 0}, {"id": "STU1115", "name": "Riya Deshmukh", "dept": "MECH", "sem": 4, "pct": 77.4, "grade": "B", "att": 96.67, "risk": 3.3, "level": "LOW", "need": 0}, {"id": "STU1025", "name": "Manish Saxena", "dept": "CSE", "sem": 4, "pct": 88.0, "grade": "A", "att": 81.67, "risk": 3.0, "level": "LOW", "need": 0}, {"id": "STU1020", "name": "Yash Chauhan", "dept": "CSE", "sem": 4, "pct": 78.6, "grade": "B", "att": 90.0, "risk": 2.8, "level": "LOW", "need": 0}, {"id": "STU1085", "name": "Deepak Deshmukh", "dept": "IT", "sem": 4, "pct": 80.2, "grade": "A", "att": 88.33, "risk": 2.7, "level": "LOW", "need": 0}, {"id": "STU1002", "name": "Aditi Pandey", "dept": "CSE", "sem": 3, "pct": 83.4, "grade": "A", "att": 85.0, "risk": 2.5, "level": "LOW", "need": 0}, {"id": "STU1005", "name": "Pranav Gupta", "dept": "CSE", "sem": 3, "pct": 82.0, "grade": "A", "att": 86.67, "risk": 2.5, "level": "LOW", "need": 0}, {"id": "STU1008", "name": "Varun Saxena", "dept": "CSE", "sem": 3, "pct": 86.8, "grade": "A", "att": 83.33, "risk": 2.4, "level": "LOW", "need": 0}, {"id": "STU1022", "name": "Rahul Iyer", "dept": "CSE", "sem": 4, "pct": 86.8, "grade": "A", "att": 83.33, "risk": 2.4, "level": "LOW", "need": 0}, {"id": "STU1077", "name": "Ayaan Malhotra", "dept": "IT", "sem": 4, "pct": 79.8, "grade": "B", "att": 90.0, "risk": 2.3, "level": "LOW", "need": 0}, {"id": "STU1102", "name": "Siddharth Saxena", "dept": "MECH", "sem": 3, "pct": 80.4, "grade": "A", "att": 98.33, "risk": 2.0, "level": "LOW", "need": 0}, {"id": "STU1065", "name": "Kavya Malhotra", "dept": "IT", "sem": 3, "pct": 82.0, "grade": "A", "att": 88.33, "risk": 1.9, "level": "LOW", "need": 0}, {"id": "STU1003", "name": "Myra Jain", "dept": "CSE", "sem": 3, "pct": 81.4, "grade": "A", "att": 95.0, "risk": 1.6, "level": "LOW", "need": 0}, {"id": "STU1019", "name": "Swati Bhat", "dept": "CSE", "sem": 4, "pct": 82.0, "grade": "A", "att": 100.0, "risk": 1.3, "level": "LOW", "need": 0}, {"id": "STU1032", "name": "Diya Bose", "dept": "ECE", "sem": 3, "pct": 82.0, "grade": "A", "att": 95.0, "risk": 1.3, "level": "LOW", "need": 0}, {"id": "STU1006", "name": "Pooja Bose", "dept": "CSE", "sem": 3, "pct": 86.8, "grade": "A", "att": 86.67, "risk": 1.2, "level": "LOW", "need": 0}, {"id": "STU1030", "name": "Tushar Kulkarni", "dept": "CSE", "sem": 4, "pct": 89.4, "grade": "A", "att": 86.67, "risk": 1.2, "level": "LOW", "need": 0}, {"id": "STU1038", "name": "Nikhil Tiwari", "dept": "ECE", "sem": 3, "pct": 89.0, "grade": "A", "att": 86.67, "risk": 1.2, "level": "LOW", "need": 0}, {"id": "STU1097", "name": "Ananya Patel", "dept": "MECH", "sem": 3, "pct": 82.2, "grade": "A", "att": 90.0, "risk": 1.2, "level": "LOW", "need": 0}, {"id": "STU1045", "name": "Deepak Bhat", "dept": "ECE", "sem": 3, "pct": 83.6, "grade": "A", "att": 95.0, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1049", "name": "Karthik Kulkarni", "dept": "ECE", "sem": 4, "pct": 88.8, "grade": "A", "att": 88.33, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1050", "name": "Nandini Singh", "dept": "ECE", "sem": 4, "pct": 88.8, "grade": "A", "att": 88.33, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1062", "name": "Swati Malhotra", "dept": "IT", "sem": 3, "pct": 86.2, "grade": "A", "att": 88.33, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1098", "name": "Ananya Das", "dept": "MECH", "sem": 3, "pct": 85.8, "grade": "A", "att": 88.33, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1105", "name": "Tushar Reddy", "dept": "MECH", "sem": 3, "pct": 91.0, "grade": "A+", "att": 88.33, "risk": 0.6, "level": "LOW", "need": 0}, {"id": "STU1110", "name": "Varun Nair", "dept": "MECH", "sem": 4, "pct": 84.2, "grade": "A", "att": 100.0, "risk": 0.4, "level": "LOW", "need": 0}, {"id": "STU1001", "name": "Sai Saxena", "dept": "CSE", "sem": 3, "pct": 96.0, "grade": "A+", "att": 96.67, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1015", "name": "Neha Pandey", "dept": "CSE", "sem": 3, "pct": 91.6, "grade": "A+", "att": 95.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1016", "name": "Anika Mehta", "dept": "CSE", "sem": 4, "pct": 91.0, "grade": "A+", "att": 91.67, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1018", "name": "Simran Verma", "dept": "CSE", "sem": 4, "pct": 93.5, "grade": "A+", "att": 98.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1023", "name": "Arjun Bose", "dept": "CSE", "sem": 4, "pct": 93.4, "grade": "A+", "att": 90.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1031", "name": "Sakshi Bansal", "dept": "ECE", "sem": 3, "pct": 94.0, "grade": "A+", "att": 95.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1037", "name": "Anika Patel", "dept": "ECE", "sem": 3, "pct": 89.6, "grade": "A", "att": 91.67, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1040", "name": "Kavya Kulkarni", "dept": "ECE", "sem": 3, "pct": 92.0, "grade": "A+", "att": 100.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1042", "name": "Ishaan Bhat", "dept": "ECE", "sem": 3, "pct": 88.6, "grade": "A", "att": 90.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1047", "name": "Priya Agarwal", "dept": "ECE", "sem": 4, "pct": 91.0, "grade": "A+", "att": 100.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1058", "name": "Aditya Singh", "dept": "ECE", "sem": 4, "pct": 94.4, "grade": "A+", "att": 98.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1061", "name": "Aditi Tiwari", "dept": "IT", "sem": 3, "pct": 94.0, "grade": "A+", "att": 93.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1078", "name": "Sneha Saxena", "dept": "IT", "sem": 4, "pct": 89.5, "grade": "A", "att": 98.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1079", "name": "Garima Yadav", "dept": "IT", "sem": 4, "pct": 89.6, "grade": "A", "att": 100.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1091", "name": "Riya Pandey", "dept": "MECH", "sem": 3, "pct": 91.0, "grade": "A+", "att": 93.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1095", "name": "Shruti Iyer", "dept": "MECH", "sem": 3, "pct": 87.6, "grade": "A", "att": 91.67, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1099", "name": "Diya Sinha", "dept": "MECH", "sem": 3, "pct": 87.4, "grade": "A", "att": 98.33, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1109", "name": "Rahul Mehta", "dept": "MECH", "sem": 4, "pct": 87.6, "grade": "A", "att": 100.0, "risk": 0.0, "level": "LOW", "need": 0}, {"id": "STU1112", "name": "Neha Kumar", "dept": "MECH", "sem": 4, "pct": 93.75, "grade": "A+", "att": 98.33, "risk": 0.0, "level": "LOW", "need": 0}];
+    const tbody = document.getElementById('rows');
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const d = document.getElementById('dept').value;
+      const l = document.getElementById('lvl').value;
+      const filtered = DATA.filter(r =>
+        (!q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)) &&
+        (!d || r.dept === d) && (!l || r.level === l)
+      );
+      tbody.innerHTML = filtered.map(r => `<tr>
+        <td><b>${r.id}</b></td><td>${r.name}</td><td>${r.dept}</td><td>${r.sem}</td>
+        <td>${r.pct === null ? 'AB' : r.pct.toFixed(1) + '%'}</td><td>${r.grade}</td>
+        <td>${r.att === null ? 'N/A' : r.att.toFixed(1) + '%'}</td><td>${r.risk.toFixed(1)}</td>
+        <td><span class="pill ${r.level}">${r.level}</span></td><td>${r.need}</td>
+      </tr>`).join('');
+    }
+    ['q', 'dept', 'lvl'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
