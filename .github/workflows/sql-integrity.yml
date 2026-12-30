@@ -1,0 +1,22 @@
+name: Oracle SQL Integrity Check
+
+on:
+  pull_request:
+    paths:
+      - "oracle_sql/**"
+      - "datasets/cleaned_student_data.csv"
+
+jobs:
+  sql-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit Oracle SQL scripts and SQLite parity
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m student_analytics.cli validate
+          python -m student_analytics.cli verify
