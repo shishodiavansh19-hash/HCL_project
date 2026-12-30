@@ -1,0 +1,33 @@
+name: Build Dashboard & Charts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "datasets/**"
+      - "src/student_analytics/viz/**"
+      - "src/student_analytics/reporting/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate charts, dashboard HTML, and audit report
+        env:
+          PYTHONPATH: src
+        run: python -m student_analytics.cli build
+      - name: Upload dashboard artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-analytics-dashboard
+          path: |
+            docs/charts/*.svg
+            reports/dashboard.html
+            reports/analytics_snapshot.json
+            reports/automated_audit_report.md
+            reports/risk_assessment.csv
