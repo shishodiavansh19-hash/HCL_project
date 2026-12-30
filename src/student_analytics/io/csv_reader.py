@@ -14,7 +14,7 @@ def parse_optional_float(value: str | None) -> float | None:
     if value is None:
         return None
     cleaned = value.strip()
-    if cleaned == "" or cleaned.lower() in {"nan", "null", "none", "na"}:
+    if cleaned == "" or cleaned.lower() in {"nan", "null", "none", "na", "n/a", "-"}:
         return None
     return float(cleaned)
 
