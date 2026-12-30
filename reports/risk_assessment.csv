@@ -1,0 +1,121 @@
+student_id,student_name,department,semester,overall_percentage,student_grade,attendance_percentage,absent_subjects,risk_score,risk_level,classes_needed_for_75,reasons
+STU1021,Ishaan Bansal,CSE,4,34.80,F,58.33,0,85.0,CRITICAL,40,Critical attendance (58.3% < 60%); Failing average (34.8% < 40%)
+STU1076,Pari Yadav,IT,4,37.00,F,48.33,0,85.0,CRITICAL,64,Critical attendance (48.3% < 60%); Failing average (37.0% < 40%)
+STU1041,Bhavna Pandey,ECE,3,59.20,D,50.00,0,69.0,CRITICAL,60,Critical attendance (50.0% < 60%); Borderline average (59.2%)
+STU1081,Myra Bhat,IT,4,48.60,D,53.33,0,69.0,CRITICAL,52,Critical attendance (53.3% < 60%); Borderline average (48.6%)
+STU1036,Abhishek Kumar,ECE,3,53.20,D,60.00,0,64.5,HIGH,36,Low attendance (60.0% < 75%); Borderline average (53.2%)
+STU1051,Mayank Kumar,ECE,4,31.00,F,70.00,0,62.5,HIGH,12,Low attendance (70.0% < 75%); Failing average (31.0% < 40%)
+STU1116,Aditi Mishra,MECH,4,38.20,F,71.67,0,59.5,HIGH,8,Low attendance (71.7% < 75%); Failing average (38.2% < 40%)
+STU1101,Gaurav Bose,MECH,3,30.00,F,73.33,0,56.5,HIGH,4,Low attendance (73.3% < 75%); Failing average (30.0% < 40%)
+STU1106,Arjun Gupta,MECH,4,60.80,C,46.67,0,55.6,HIGH,68,Critical attendance (46.7% < 60%)
+STU1066,Abhishek Nair,IT,3,57.20,D,65.00,0,55.5,HIGH,24,Low attendance (65.0% < 75%); Borderline average (57.2%)
+STU1119,Sai Yadav,MECH,4,,AB,76.67,5,53.8,HIGH,0,Absent in all exam subjects; 5 absent subject(s)
+STU1086,Nikhil Pandey,IT,4,65.60,C,56.67,0,53.5,HIGH,44,Critical attendance (56.7% < 60%)
+STU1026,Gaurav Kumar,CSE,4,72.60,B,46.67,0,50.5,HIGH,68,Critical attendance (46.7% < 60%)
+STU1096,Kritika Gupta,MECH,3,74.20,B,53.33,0,49.8,HIGH,52,Critical attendance (53.3% < 60%)
+STU1046,Pari Bhat,ECE,4,74.60,B,53.33,0,49.6,HIGH,52,Critical attendance (53.3% < 60%)
+STU1059,Karthik Patel,ECE,4,,AB,88.33,5,49.6,HIGH,0,Absent in all exam subjects; 5 absent subject(s)
+STU1028,Riya Verma,CSE,4,,AB,100.00,5,49.0,HIGH,0,Absent in all exam subjects; 5 absent subject(s)
+STU1088,Muskan Rao,IT,4,,AB,96.67,5,49.0,HIGH,0,Absent in all exam subjects; 5 absent subject(s)
+STU1054,Navya Deshmukh,ECE,4,58.00,D,,0,48.8,HIGH,0,Missing/invalid attendance record; Borderline average (58.0%)
+STU1111,Akash Kapoor,MECH,4,85.20,A,50.00,0,45.0,HIGH,60,Critical attendance (50.0% < 60%)
+STU1011,Sneha Agarwal,CSE,3,60.60,C,65.00,0,42.2,MODERATE,24,Low attendance (65.0% < 75%)
+STU1114,Vivaan Bansal,MECH,4,65.60,C,,0,33.3,MODERATE,0,Missing/invalid attendance record
+STU1056,Kavya Pandey,ECE,4,63.40,C,70.00,0,32.0,MODERATE,12,Low attendance (70.0% < 75%)
+STU1071,Garima Jain,IT,3,77.00,B,66.67,0,32.0,MODERATE,20,Low attendance (66.7% < 75%)
+STU1072,Aditya Joshi,IT,3,87.40,A,65.00,0,31.5,MODERATE,24,Low attendance (65.0% < 75%)
+STU1107,Pari Sinha,MECH,4,76.80,B,,0,28.4,MODERATE,0,Missing/invalid attendance record
+STU1087,Varun Singh,IT,4,58.80,D,81.67,0,27.0,MODERATE,0,Borderline average (58.8%)
+STU1039,Kunal Mehta,ECE,3,56.20,D,86.67,0,25.2,MODERATE,0,Borderline average (56.2%)
+STU1024,Pari Chopra,CSE,4,92.60,A+,,0,24.8,LOW,0,Missing/invalid attendance record
+STU1084,Reyansh Gupta,IT,4,89.00,A,,0,24.8,LOW,0,Missing/invalid attendance record
+STU1082,Kunal Kumar,IT,4,60.80,C,75.00,0,16.0,LOW,0,On track
+STU1060,Pari Kulkarni,ECE,4,62.00,C,78.33,0,14.3,LOW,0,On track
+STU1064,Ishita Yadav,IT,3,64.80,C,76.67,0,13.7,LOW,0,On track
+STU1010,Priya Pandey,CSE,3,64.00,C,78.33,0,13.4,LOW,0,On track
+STU1055,Yash Saxena,ECE,4,60.00,C,83.33,0,13.4,LOW,0,On track
+STU1035,Arjun Tiwari,ECE,3,64.60,C,81.67,0,12.0,LOW,0,On track
+STU1108,Ayaan Pandey,MECH,4,62.25,C,85.00,0,11.8,LOW,0,On track
+STU1048,Simran Reddy,ECE,4,64.00,C,83.33,0,11.6,LOW,0,On track
+STU1027,Diya Tiwari,CSE,4,72.60,B,78.33,0,9.7,LOW,0,On track
+STU1017,Sai Malhotra,CSE,4,71.60,B,81.67,0,8.9,LOW,0,On track
+STU1012,Shaurya Sinha,CSE,3,75.00,B,80.00,0,8.0,LOW,0,On track
+STU1083,Ananya Sharma,IT,4,77.00,B,78.33,0,7.7,LOW,0,On track
+STU1004,Sai Kulkarni,CSE,3,80.40,A,75.00,0,7.4,LOW,0,On track
+STU1053,Abhishek Saxena,ECE,4,75.00,B,81.67,0,7.4,LOW,0,On track
+STU1104,Abhishek Pandey,MECH,3,85.75,A,78.33,1,7.2,LOW,0,1 absent subject(s)
+STU1094,Nikhil Chauhan,MECH,3,68.80,C,100.00,0,7.1,LOW,0,On track
+STU1029,Neha Singh,CSE,4,73.20,B,85.00,0,7.0,LOW,0,On track
+STU1068,Ananya Pandey,IT,3,76.00,B,81.67,0,7.0,LOW,0,On track
+STU1100,Anika Joshi,MECH,3,76.40,B,81.67,0,6.8,LOW,0,On track
+STU1057,Sneha Kapoor,ECE,4,82.00,A,75.00,0,6.7,LOW,0,On track
+STU1070,Yash Mishra,IT,3,70.20,B,91.67,0,6.5,LOW,0,On track
+STU1014,Kiara Bhat,CSE,3,77.50,B,90.00,1,6.3,LOW,0,1 absent subject(s)
+STU1044,Sai Nair,ECE,3,80.25,A,86.67,1,6.3,LOW,0,1 absent subject(s)
+STU1117,Dev Chauhan,MECH,4,80.20,A,80.00,0,5.7,LOW,0,On track
+STU1075,Sakshi Reddy,IT,3,78.20,B,83.33,0,5.4,LOW,0,On track
+STU1067,Shruti Sharma,IT,3,83.80,A,76.67,0,5.3,LOW,0,On track
+STU1069,Payal Mehta,IT,3,81.75,A,80.00,0,5.0,LOW,0,On track
+STU1103,Siddharth Deshmukh,MECH,3,83.20,A,78.33,0,5.0,LOW,0,On track
+STU1033,Kiara Nair,ECE,3,90.50,A+,76.67,0,4.8,LOW,0,On track
+STU1034,Muskan Agarwal,ECE,3,86.20,A,76.67,0,4.8,LOW,0,On track
+STU1043,Meera Deshmukh,ECE,3,75.40,B,88.33,0,4.8,LOW,0,On track
+STU1113,Anika Jain,MECH,4,86.40,A,76.67,0,4.8,LOW,0,On track
+STU1073,Mayank Verma,IT,3,74.40,B,100.00,0,4.7,LOW,0,On track
+STU1074,Swati Reddy,IT,3,81.25,A,95.00,1,4.7,LOW,0,1 absent subject(s)
+STU1092,Ishaan Agarwal,MECH,3,80.40,A,83.33,0,4.4,LOW,0,On track
+STU1009,Sneha Patel,CSE,3,75.40,B,91.67,0,4.2,LOW,0,On track
+STU1013,Deepak Yadav,CSE,3,91.20,A+,78.33,0,4.2,LOW,0,On track
+STU1052,Akash Sharma,ECE,4,78.20,B,86.67,0,4.2,LOW,0,On track
+STU1118,Krishna Kapoor,MECH,4,75.60,B,98.33,0,4.1,LOW,0,On track
+STU1120,Meera Gupta,MECH,4,77.00,B,88.33,0,4.1,LOW,0,On track
+STU1007,Tushar Bansal,CSE,3,84.00,A,80.00,0,4.0,LOW,0,On track
+STU1080,Kiara Mishra,IT,4,84.00,A,80.00,0,4.0,LOW,0,On track
+STU1063,Arjun Bansal,IT,3,82.00,A,83.33,0,3.7,LOW,0,On track
+STU1090,Riya Kulkarni,IT,4,76.80,B,95.00,0,3.6,LOW,0,On track
+STU1093,Karthik Nair,MECH,3,86.00,A,80.00,0,3.6,LOW,0,On track
+STU1089,Bhavna Singh,IT,4,80.20,A,86.67,0,3.3,LOW,0,On track
+STU1115,Riya Deshmukh,MECH,4,77.40,B,96.67,0,3.3,LOW,0,On track
+STU1025,Manish Saxena,CSE,4,88.00,A,81.67,0,3.0,LOW,0,On track
+STU1020,Yash Chauhan,CSE,4,78.60,B,90.00,0,2.8,LOW,0,On track
+STU1085,Deepak Deshmukh,IT,4,80.20,A,88.33,0,2.7,LOW,0,On track
+STU1002,Aditi Pandey,CSE,3,83.40,A,85.00,0,2.5,LOW,0,On track
+STU1005,Pranav Gupta,CSE,3,82.00,A,86.67,0,2.5,LOW,0,On track
+STU1008,Varun Saxena,CSE,3,86.80,A,83.33,0,2.4,LOW,0,On track
+STU1022,Rahul Iyer,CSE,4,86.80,A,83.33,0,2.4,LOW,0,On track
+STU1077,Ayaan Malhotra,IT,4,79.80,B,90.00,0,2.3,LOW,0,On track
+STU1102,Siddharth Saxena,MECH,3,80.40,A,98.33,0,2.0,LOW,0,On track
+STU1065,Kavya Malhotra,IT,3,82.00,A,88.33,0,1.9,LOW,0,On track
+STU1003,Myra Jain,CSE,3,81.40,A,95.00,0,1.6,LOW,0,On track
+STU1019,Swati Bhat,CSE,4,82.00,A,100.00,0,1.3,LOW,0,On track
+STU1032,Diya Bose,ECE,3,82.00,A,95.00,0,1.3,LOW,0,On track
+STU1006,Pooja Bose,CSE,3,86.80,A,86.67,0,1.2,LOW,0,On track
+STU1030,Tushar Kulkarni,CSE,4,89.40,A,86.67,0,1.2,LOW,0,On track
+STU1038,Nikhil Tiwari,ECE,3,89.00,A,86.67,0,1.2,LOW,0,On track
+STU1097,Ananya Patel,MECH,3,82.20,A,90.00,0,1.2,LOW,0,On track
+STU1045,Deepak Bhat,ECE,3,83.60,A,95.00,0,0.6,LOW,0,On track
+STU1049,Karthik Kulkarni,ECE,4,88.80,A,88.33,0,0.6,LOW,0,On track
+STU1050,Nandini Singh,ECE,4,88.80,A,88.33,0,0.6,LOW,0,On track
+STU1062,Swati Malhotra,IT,3,86.20,A,88.33,0,0.6,LOW,0,On track
+STU1098,Ananya Das,MECH,3,85.80,A,88.33,0,0.6,LOW,0,On track
+STU1105,Tushar Reddy,MECH,3,91.00,A+,88.33,0,0.6,LOW,0,On track
+STU1110,Varun Nair,MECH,4,84.20,A,100.00,0,0.4,LOW,0,On track
+STU1001,Sai Saxena,CSE,3,96.00,A+,96.67,0,0.0,LOW,0,On track
+STU1015,Neha Pandey,CSE,3,91.60,A+,95.00,0,0.0,LOW,0,On track
+STU1016,Anika Mehta,CSE,4,91.00,A+,91.67,0,0.0,LOW,0,On track
+STU1018,Simran Verma,CSE,4,93.50,A+,98.33,0,0.0,LOW,0,On track
+STU1023,Arjun Bose,CSE,4,93.40,A+,90.00,0,0.0,LOW,0,On track
+STU1031,Sakshi Bansal,ECE,3,94.00,A+,95.00,0,0.0,LOW,0,On track
+STU1037,Anika Patel,ECE,3,89.60,A,91.67,0,0.0,LOW,0,On track
+STU1040,Kavya Kulkarni,ECE,3,92.00,A+,100.00,0,0.0,LOW,0,On track
+STU1042,Ishaan Bhat,ECE,3,88.60,A,90.00,0,0.0,LOW,0,On track
+STU1047,Priya Agarwal,ECE,4,91.00,A+,100.00,0,0.0,LOW,0,On track
+STU1058,Aditya Singh,ECE,4,94.40,A+,98.33,0,0.0,LOW,0,On track
+STU1061,Aditi Tiwari,IT,3,94.00,A+,93.33,0,0.0,LOW,0,On track
+STU1078,Sneha Saxena,IT,4,89.50,A,98.33,0,0.0,LOW,0,On track
+STU1079,Garima Yadav,IT,4,89.60,A,100.00,0,0.0,LOW,0,On track
+STU1091,Riya Pandey,MECH,3,91.00,A+,93.33,0,0.0,LOW,0,On track
+STU1095,Shruti Iyer,MECH,3,87.60,A,91.67,0,0.0,LOW,0,On track
+STU1099,Diya Sinha,MECH,3,87.40,A,98.33,0,0.0,LOW,0,On track
+STU1109,Rahul Mehta,MECH,4,87.60,A,100.00,0,0.0,LOW,0,On track
+STU1112,Neha Kumar,MECH,4,93.75,A+,98.33,0,0.0,LOW,0,On track
